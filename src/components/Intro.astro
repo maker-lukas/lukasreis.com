@@ -1,14 +1,5 @@
----
-const birthDate = new Date(2009, 10, 25);
-const today = new Date();
-let age = today.getFullYear() - birthDate.getFullYear();
-if (today < new Date(today.getFullYear(), 10, 25)) {
-	age--;
-}
----
-
 <h2>Hey, I'm <span class="name">Lukas</span>!</h2>
-<p class="age">A {age} year old<span id="typewriter"></span><span class="cursor">|</span>based in <a href="https://www.openstreetmap.org/relation/3991125#map=12/39.3523/-9.3867">Portugal</a></p>
+<p class="age">A <span id="age"></span> year old<span id="typewriter"></span><span class="cursor">|</span>based in <a href="https://www.openstreetmap.org/relation/3991125#map=12/39.3523/-9.3867">Portugal</a></p>
 <p>I'm also a proud member of <a href="https://hackclub.com">Hack Club</a>.</p>
 <p>When I'm not coding I'm either breathing solder fumes, gaming, reading, or listening to music way too loud.</p>
 
@@ -49,6 +40,14 @@ if (today < new Date(today.getFullYear(), 10, 25)) {
 
 
 <script>
+	const birthDate = new Date(2009, 10, 25);
+	const today = new Date();
+	let age = today.getFullYear() - birthDate.getFullYear();
+	if (today < new Date(today.getFullYear(), 10, 25)) {
+		age--;
+	}
+	document.getElementById("age")!.textContent = String(age);
+
 	const words = [" nerd", " homeschooler", " hardware enthusiast", " Hack Clubber", " programmer", " maker", " PCB muncher", " Arch linux user"];
 	const typewriter = document.getElementById("typewriter")!;
 	let wordIndex = 0;
